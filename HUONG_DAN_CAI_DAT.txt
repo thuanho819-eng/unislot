@@ -1,0 +1,66 @@
+UNISLOT - HUONG DAN CAI DAT VA CHAY
+====================================
+
+Can co: Visual Studio (co "Desktop development with C++"), SQL Server + SSMS,
+ODBC Driver 18 for SQL Server. Lan build dau can co mang (CMake tu tai thu vien Asio).
+
+1. Tao database
+   - Mo SSMS, mo file database.sql, bam F5.
+   - Thay dong "KHOI TAO DATABASE UNISLOT HOAN TAT" la xong.
+
+2. Sua ten server cho dung may minh
+   - Mo database/database.cpp, tim dong: "Server=localhost\\SQLEXPRESS02;"
+   - Xem ten server bang lenh SELECT @@SERVERNAME; trong SSMS:
+       + Ten co dang MAY\SQLEXPRESS02  -> giu nguyen
+       + Ten chi la MAY (ban mac dinh)  -> sua thanh "Server=localhost;"
+   - KHONG commit dong nay len GitHub.
+
+3. Mo du an
+   - Visual Studio > File > Open > Folder > chon thu muc UniSlot nay.
+
+4. Tao tai khoan (chi lam 1 lan)
+   - O chon chuong trinh chay (canh nut Play) chon SeedAccounts.exe, bam Ctrl+F5.
+   - Hien "48/48" la xong (35 sinh vien, 12 giang vien, 1 admin).
+
+5. Chay web
+   - Doi sang UniSlotWeb.exe, bam Ctrl+F5.
+   - Mo trinh duyet: http://localhost:18080
+
+Luu y: du lieu mau da duoc tang len 30-50 dong cho cac bang chinh.
+   Neu da tao database cu: xoa database UniSlot, chay lai database.sql roi SeedAccounts.
+
+Tai khoan thu (mat khau deu la 123456):
+   sv001  Nguyen Minh Anh  (sinh vien demo chinh, giong Figma)
+   sv002  Tran Gia Huy     (chua hoc IT101 -> demo thieu tien quyet)
+   sv003  Le Thu Ha        (dang hoc IT305.01 -> demo huy lop)
+   sv004  Pham Quoc Bao    (dung dau danh sach cho IT305.01)
+   sv005  Vo Thanh Truc
+   sv006 ... sv035  cac sinh vien khac trong du lieu mau (sv031-sv035 khoa Toan)
+   gv001 ... gv012  giang vien, admin  quan tri
+
+KICH BAN DEMO LUONG SINH VIEN
+   1. sv001: Trang chu -> 9 tin chi, 3 lop, 1 lop cho.
+   2. sv001: Tra cuu -> IT201.01 -> Dang ky -> thanh cong (12 tin chi, 4 lop).
+   3. sv001: dang ky ENG101.01 -> bao loi TRUNG LICH voi IT304.01.
+   4. sv001: dang ky ENG101.02 -> thanh cong (15 TC); dang ky IT203.01 (4 TC)
+      -> bao loi VUOT TIN CHI (19 > 18).
+   5. sv002: dang ky IT201.01 -> bao loi THIEU TIEN QUYET IT101.
+   6. sv005: dang ky IT202.02 (lop day) -> bao loi LOP DAY
+      -> bam "Tham gia danh sach cho" -> vao danh sach cho.
+   7. sv003: Huy / Doi lop -> Huy IT305.01 -> sv004 tu dong duoc chuyen vao lop
+      (dang nhap sv004 se thay IT305.01 trong Ket qua dang ky).
+   8. sv001: Huy / Doi lop -> Doi lop IT201.01 -> chon IT201.02 -> xac nhan.
+   9. sv001: Thoi khoa bieu -> luoi thu x tiet; Ket qua dang ky -> 3 tab.
+   Muon demo lai tu dau: xoa database UniSlot, chay lai database.sql va SeedAccounts.
+
+Cau truc thu muc:
+   WEB/           web_server.cpp - chuong trinh chinh, cac duong dan web
+   auth/          dang nhap, ma hoa mat khau, tao tai khoan mau
+   database/      ket noi SQL Server (ODBC)
+   student/       LUONG SINH VIEN: db (truy van ODBC), student_service
+                  (kiem tra dieu kien, dang ky, cho, huy, doi lop),
+                  student_pages (7 man hinh theo Figma)
+   dashboard/     cac trang quan tri (admin)
+   templates/     giao dien HTML
+   static/        file CSS (student.css cho luong sinh vien)
+   third_party/   thu vien Crow (khong sua)
