@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | UniSlot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>(function () { var W = 1440; function f() { var z = Math.min(Math.max(innerWidth / W, 0.5), 2); var d = document.documentElement; d.style.zoom = String(z); d.style.setProperty('--vh',(innerHeight/z)+'px');}f();addEventListener('resize',f);})();</script>
+</head>
+<body>
+
+<main class="login-page">
+
+    <section class="brand-panel">
+        <div class="brand-top">
+            <h1 class="brand-name">UniSlot</h1>
+            <p class="brand-tagline">HỆ THỐNG QUẢN LÝ ĐĂNG KÝ HỌC PHẦN</p>
+            <span class="brand-line"></span>
+
+            <ul class="brand-features">
+                <li>Tra cứu lớp học phần</li>
+                <li>Kiểm tra điều kiện đăng ký</li>
+                <li>Theo dõi kết quả và lịch học</li>
+            </ul>
+        </div>
+
+        <p class="brand-footer">Giao diện minh họa trong đồ án UniSlot</p>
+    </section>
+
+    <section class="form-panel">
+        <div class="form-box">
+            <h2 class="form-title">ĐĂNG NHẬP HỆ THỐNG</h2>
+            <p class="form-subtitle">Dành cho sinh viên</p>
+
+            <form action="/login" method="POST">
+                <label for="username">Mã số sinh viên</label>
+                <input type="text" id="username" name="username"
+                       autocomplete="username" required>
+
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" name="password"
+                       autocomplete="current-password" required>
+
+                <div class="forgot">
+                    <a href="#" title="Liên hệ phòng đào tạo để cấp lại mật khẩu">Quên mật khẩu?</a>
+                </div>
+
+                <p class="error-message">{{ERROR_MESSAGE}}</p>
+
+                <button type="submit" class="login-button">Đăng nhập</button>
+            </form>
+
+            <p class="form-note">Sử dụng tài khoản sinh viên do nhà trường cấp.</p>
+        </div>
+
+        <p class="form-footer">UniSlot - Dữ liệu thiết kế dùng cho học phần Phân tích và thiết kế HTTT.</p>
+    </section>
+
+</main>
+
+</body>
+</html>
